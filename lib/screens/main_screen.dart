@@ -82,8 +82,9 @@ class _MainScreenState extends State<MainScreen> {
     String cleaned = newInput;
     if (cleaned.contains('.')) {
       cleaned = cleaned.replaceAll(RegExp(r'0+$'), '');
-      if (cleaned.endsWith('.'))
+      if (cleaned.endsWith('.')) {
         cleaned = cleaned.substring(0, cleaned.length - 1);
+      }
     }
 
     final parsed = double.tryParse(cleaned) ?? 0;
